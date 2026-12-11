@@ -50,6 +50,7 @@
     "not dead"
   ],
   "overrides": {
-    "websocket-driver": "0.8.3"
+    "websocket-driver": "0.8.3",
+    "cross-spawn": "7.1.2"
   }
 }

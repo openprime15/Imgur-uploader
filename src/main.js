@@ -1,15 +1,13 @@
-import Vue from "vue";
+import { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
 import store from "./store";
 import VueCookies from "vue-cookies";
 
-Vue.config.productionTip = false;
+const app = createApp(App);
 
-Vue.use(VueCookies);
+app.use(store);
+app.use(router);
+app.use(VueCookies);
 
-new Vue({
-  router,
-  store,
-  render: (h) => h(App),
-}).$mount("#app");
+app.mount("#app");

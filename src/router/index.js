@@ -1,11 +1,9 @@
-import Vue from "vue";
-import VueRouter from "vue-router";
+import { createRouter, createWebHistory } from "vue-router";
 import store from "../store";
 
 import AuthHandler from "../views/AuthHandler.vue";
 import ImageList from "../views/ImageList.vue";
 import UploadForm from "../views/UploadForm.vue";
-Vue.use(VueRouter);
 
 const routes = [
   { path: "/oauth2/callback", name: "AuthHandler", component: AuthHandler },
@@ -16,9 +14,8 @@ const routes = [
   // '/oauth2/callback'
 ];
 
-const router = new VueRouter({
-  mode: "history",
-  base: process.env.BASE_URL,
+const router = createRouter({
+  history: createWebHistory(process.env.BASE_URL),
   routes,
 });
 
@@ -33,7 +30,7 @@ router.beforeEach((to, from, next) => {
   const { isLoggedIn } = store.getters;
 
   if (authRequired && !isLoggedIn) {
-    // 인증해야되는데, 로그인 안했을 때
+    // 인증해야하는데, 로그인 안했을 때
     next("/");
   } else {
     //인증해야하는데, 로그인 했을때
